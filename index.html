@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัวเอง - Narongchai</title>
+    <!-- นำเข้าฟอนต์ Google Fonts เพื่อความสวยงามและทันสมัย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #DFF6FF;
+            font-family: 'Kanit', 'Verdana', sans-serif;
+            color: #222831;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* กล่องข้อความหลัก */
+        .container {
+            background-color: #ffffff;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #06283D;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: #FF5733; /* ปรับโทน Tomato ให้สดใสขึ้น */
+            font-size: 1.2rem;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        p {
+            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        /* รูปโปรไฟล์ */
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%; /* ปรับเป็นรูปวงกลมให้ดูโมเดิร์น */
+            border: 5px solid #47B5FF;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ปุ่มและลิงก์ */
+        .btn-link {
+            display: inline-block;
+            background-color: #1877F2;
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 400;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .btn-link:hover {
+            background-color: #135CB2;
+            transform: translateY(-2px);
+        }
+
+        .btn-next {
+            background-color: #47B5FF;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-family: 'Kanit', sans-serif;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(71, 181, 255, 0.3);
+        }
+
+        .btn-next:hover {
+            background-color: #06283D;
+            transform: translateY(-2px);
+        }
+
+        /* ส่วนของสื่อมีเดีย */
+        .media-section {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        video, audio {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- กล่องข้อมูลส่วนตัว -->
+    <div class="container">
+        <h1>My name is Narongchai Muangsai</h1>
+        
+        <!-- ย้ายรูปขึ้นมาด้านบนเพื่อให้เห็นเด่นชัด -->
+        <img src="33399.jpg" alt="รูปของฉัน" class="profile-img">
+
+        <h2>มารู้จักประวัติผมกันครับ</h2>
+        <p>สวัสดีครับผมชื่อณรงค์ชัย ชื่อเล่นชื่อบอลครับ มาจากดอยสะเก็ดครับ ชอบเล่น ROV เคยทำงานเกี่ยวกับรับปั้มแรงค์เกมครับ</p>
+
+        <hr style="border: 0; height: 1px; background: #e2e8f0; margin: 20px 0;">
+
+        <h2>วันเดือนปีเกิด</h2>
+        <p>22/06/2009</p>
+
+        <h2>อายุ</h2>
+        <p>17 ปี</p>
+
+        <h2>สถานศึกษาปัจจุบัน</h2>
+        <p>วิทยาลัยเทคนิคเชียงใหม่</p>
+
+        <h2>สิ่งที่ชอบ</h2>
+        <p>เล่นเกม</p>
+
+        <h2>ช่องทางติดต่อ</h2>
+        <p>
+            <a href="https://www.facebook.com/share/1BPSDWk3gX/" target="_blank" class="btn-link">
+                Facebook
+            </a>
+        </p>
+    </div>
+
+    <!-- กล่องสำหรับสื่อมีเดียและปุ่มไปหน้าถัดไป -->
+    <div class="media-section">
+        <p style="color: #ff5733; font-weight: 600; margin-bottom: 0;">อยากรู้จักมากขึ้นไหม คลิกเลย</p>
+        <button class="btn-next" onclick="document.location='page2.html'">Go to Page 2</button>
+        
+        <hr style="border: 0; height: 1px; background: #e2e8f0; width: 100%; margin: 10px 0;">
+
+        <!-- เล่นเสียง (เอา margin แปลกๆ ออกเพื่อให้จัดกลางสวยงาม) -->
+        <audio controls muted>
+            <source src="ball.ogg" type="audio/ogg">
+            <source src="ball.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- เล่นวิดีโอ -->
+        <video controls>
+            <source src="007.mp4" type="video/mp4">
+            <source src="007.ogg" type="video/ogg">
+            Your browser does not support HTML video.
+        </video>
+    </div>
+
+</body>
+</html>

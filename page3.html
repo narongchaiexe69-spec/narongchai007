@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้า 3 - ตารางกิจวัตร</title>
+    <!-- นำเข้าฟอนต์ Google Fonts ชุดเดิมเพื่อให้เข้ากับหน้าแรก -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #DFF6FF; /* สีพื้นหลังโทนเดียวกับหน้าแรก */
+            font-family: 'Kanit', sans-serif;
+            color: #222831;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        h1 {
+            color: #06283D;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #FF5733; /* สี Tomato สดใส */
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* กลุ่มปุ่มนำทาง */
+        .navigation-box {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            font-size: 0.95rem;
+            font-family: 'Kanit', sans-serif;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-home {
+            background-color: #06283D;
+            color: white;
+        }
+
+        .btn-page2 {
+            background-color: #47B5FF;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+            opacity: 0.9;
+        }
+
+        /* ตกแต่งตารางใหม่ให้ดูโมเดิร์น */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto; /* รองรับการเลื่อนหน้าจอมือถือถ้าตารางกว้างเกินไป */
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden; /* ทำให้มุมตารางมนตาม border-radius */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        /* หัวตาราง */
+        th {
+            background-color: #06283D;
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* แถวข้อมูล */
+        td {
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* ไฮไลท์แถวสลับสี (Zebra Striping) เพื่อให้อ่านง่ายขึ้น */
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* เอฟเฟกต์ชี้ที่แถวแล้วเปลี่ยนสี */
+        tr:hover td {
+            background-color: #edf2f7;
+            color: #06283D;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>หน้า 3</h1>
+
+        <!-- ส่วนปุ่มนำทาง -->
+        <div class="navigation-box">
+            <button class="btn btn-home" onclick="document.location='index.html'">กลับหน้าแรก</button> 
+            <button class="btn btn-page2" onclick="document.location='page2.html'">หน้า 2</button>
+        </div>
+
+        <h2>ตารางกิจวัตร</h2>
+
+        <!-- ส่วนของตาราง -->
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>วัน</th>
+                        <th>เวลา</th> 
+                        <th>กิจกรรม</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600; color: #E53E3E;">อาทิตย์</td>
+                        <td>19:00 - 21:00</td>
+                        <td style="color: #2B6CB0; font-weight: 600;">ทำงานปั้มแรงค์ 🎮</td>
+                    </tr>
+                    <tr>
+                        <td>จันทร์</td>
+                        <td>8:00 - 16:00</td>
+                        <td>เรียน 📖</td>
+                    </tr>
+                    <tr>
+                        <td>อังคาร</td>
+                        <td>8:00 - 17:00</td>
+                        <td>เรียน 📖</td>
+                    </tr>
+                    <tr>
+                        <td>พุธ</td>
+                        <td>8:00 - 17:00</td>
+                        <td>เรียน 📖</td>
+                    </tr>
+                    <tr>
+                        <td>พฤหัสบดี</td>
+                        <td>8:00 - 17:00</td>
+                        <td>เรียน 📖</td>
+                    </tr>
+                    <tr>
+                        <td>ศุกร์</td>
+                        <td>8:00 - 13:00</td>
+                        <td>เรียน 📖</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600; color: #319795;">เสาร์</td>
+                        <td>9:00 - 12:00</td>
+                        <td>เล่นเกม, นอน 💤</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>หน้า 3 - ตารางกิจวัตร</title>
-    <!-- นำเข้าฟอนต์ Google Fonts ชุดเดิมเพื่อให้เข้ากับหน้าแรก -->
+    <!-- นำเข้าฟอนต์ Google Fonts ชุดเดิมเพื่อให้อยู่โทนเดียวกัน -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
         }
 
         body {
-            background-color: #DFF6FF; /* สีพื้นหลังโทนเดียวกับหน้าแรก */
+            background-color: #DFF6FF;
             font-family: 'Kanit', sans-serif;
             color: #222831;
             display: flex;
@@ -43,7 +43,7 @@
         }
 
         h2 {
-            color: #FF5733; /* สี Tomato สดใส */
+            color: #FF5733;
             font-size: 1.4rem;
             margin-bottom: 20px;
             font-family: 'Prompt', sans-serif;
@@ -84,10 +84,10 @@
             opacity: 0.9;
         }
 
-        /* ตกแต่งตารางใหม่ให้ดูโมเดิร์น */
+        /* ตาราง */
         .table-responsive {
             width: 100%;
-            overflow-x: auto; /* รองรับการเลื่อนหน้าจอมือถือถ้าตารางกว้างเกินไป */
+            overflow-x: auto;
             margin-top: 15px;
         }
 
@@ -95,7 +95,7 @@
             width: 100%;
             border-collapse: collapse;
             border-radius: 10px;
-            overflow: hidden; /* ทำให้มุมตารางมนตาม border-radius */
+            overflow: hidden;
             box-shadow: 0 4px 12px rgba(0,0,0,0.02);
         }
 
@@ -104,7 +104,6 @@
             text-align: center;
         }
 
-        /* หัวตาราง */
         th {
             background-color: #06283D;
             color: #ffffff;
@@ -113,22 +112,77 @@
             font-size: 1rem;
         }
 
-        /* แถวข้อมูล */
         td {
             border-bottom: 1px solid #e2e8f0;
             color: #475569;
             font-size: 0.95rem;
         }
 
-        /* ไฮไลท์แถวสลับสี (Zebra Striping) เพื่อให้อ่านง่ายขึ้น */
         tr:nth-child(even) td {
             background-color: #f8fafc;
         }
 
-        /* เอฟเฟกต์ชี้ที่แถวแล้วเปลี่ยนสี */
         tr:hover td {
             background-color: #edf2f7;
             color: #06283D;
+        }
+
+        /* กลุ่ม Widgets ด้านล่างตาราง */
+        .widgets-group {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* กล่องแสดงจำนวนผู้เข้าชม */
+        .visitor-counter {
+            padding: 12px 20px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            color: #166534;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .visitor-count {
+            font-weight: 600;
+            color: #15803d;
+            font-size: 1.1rem;
+        }
+
+        /* กล่องนับถอยหลังวันหยุด */
+        .holiday-box {
+            padding: 14px 20px;
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 12px;
+            color: #9a3412;
+            font-size: 0.95rem;
+            width: 100%;
+            line-height: 1.5;
+        }
+
+        .holiday-name {
+            font-weight: 600;
+            color: #c2410c;
+        }
+
+        .holiday-badge {
+            display: inline-block;
+            background-color: #ff5733;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 5px;
         }
     </style>
 </head>
@@ -194,7 +248,108 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- กลุ่ม Widgets ด้านล่าง -->
+        <div class="widgets-group">
+            <!-- กล่องแสดงจำนวนผู้เข้าชม -->
+            <div class="visitor-counter">
+                👁️ จำนวนการเข้าชมทั้งหมด: <span id="visits" class="visitor-count">กำลังโหลด...</span> ครั้ง
+            </div>
+
+            <!-- กล่องนับถอยหลังวันหยุดถัดไป -->
+            <div class="holiday-box" id="holiday-box">
+                🎉 วันหยุดถัดไป: <span id="holiday-info">กำลังคำนวณ...</span>
+            </div>
+        </div>
     </div>
 
+    <!-- สคริปต์การทำงาน -->
+    <script>
+        // 1. ฟังก์ชันนับจำนวนผู้เข้าชม
+        async function updateVisitorCount() {
+            try {
+                const workspace = 'narongchai-web';
+                const key = 'page3-views';
+                
+                const response = await fetch(`https://api.counterapi.dev/v1/${workspace}/${key}/up`);
+                const data = await response.json();
+                
+                if (data && data.count !== undefined) {
+                    document.getElementById('visits').innerText = data.count.toLocaleString('th-TH');
+                } else {
+                    document.getElementById('visits').innerText = '1';
+                }
+            } catch (error) {
+                console.error('Error fetching visitor count:', error);
+                document.getElementById('visits').innerText = '1';
+            }
+        }
+
+        // 2. ฟังก์ชันคำนวณวันหยุดไทยแบบพึ่งพาตนเอง (ไม่ผ่าน API ภายนอก)
+        function calculateNextHoliday() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const currentYear = today.getFullYear();
+
+            // รายการวันหยุดหลักของไทย (เดือนนับจาก 0: ม.ค.=0, ธ.ค.=11)
+            const holidaysList = [
+                { name: 'วันขึ้นปีใหม่', month: 0, day: 1 },
+                { name: 'วันจักรี', month: 3, day: 6 },
+                { name: 'วันสงกรานต์', month: 3, day: 13 },
+                { name: 'วันแรงงานแห่งชาติ', month: 4, day: 1 },
+                { name: 'วันฉัตรมงคล', month: 4, day: 4 },
+                { name: 'วันเฉลิมพระชนมพรรษา สมเด็จพระนางเจ้าฯ พระบรมราชินี', month: 5, day: 3 },
+                { name: 'วันเฉลิมพระชนมพรรษา ร.10', month: 6, day: 28 },
+                { name: 'วันแม่แห่งชาติ', month: 7, day: 12 },
+                { name: 'วันคล้ายวันสวรรคต ร.9', month: 9, day: 13 },
+                { name: 'วันปิยมหาราช', month: 9, day: 23 },
+                { name: 'วันพ่อแห่งชาติ', month: 11, day: 5 },
+                { name: 'วันรัฐธรรมนูญ', month: 11, day: 10 },
+                { name: 'วันสิ้นปี', month: 11, day: 31 }
+            ];
+
+            // สร้าง Array วันหยุดสำหรับปีนี้และปีถัดไป
+            let upcomingHolidays = [];
+            
+            [currentYear, currentYear + 1].forEach(year => {
+                holidaysList.forEach(h => {
+                    upcomingHolidays.push({
+                        name: h.name,
+                        date: new Date(year, h.month, h.day)
+                    });
+                });
+            });
+
+            // ค้นหาวันหยุดถัดไปที่ยังมาไม่ถึง
+            const nextHoliday = upcomingHolidays.find(h => h.date >= today);
+
+            if (nextHoliday) {
+                const diffTime = nextHoliday.date - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                const formattedDate = nextHoliday.date.toLocaleDateString('th-TH', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+
+                let daysText = '';
+                if (diffDays === 0) {
+                    daysText = '<span class="holiday-badge">วันนี้!</span>';
+                } else if (diffDays === 1) {
+                    daysText = '<span class="holiday-badge">พรุ่งนี้!</span>';
+                } else {
+                    daysText = `(อีก <span class="holiday-badge">${diffDays} วัน</span>)`;
+                }
+
+                document.getElementById('holiday-info').innerHTML = 
+                    `<span class="holiday-name">${nextHoliday.name}</span> (${formattedDate}) ${daysText}`;
+            }
+        }
+
+        // เรียกใช้งานฟังก์ชันเมื่อเปิดหน้าเว็บ
+        updateVisitorCount();
+        calculateNextHoliday();
+    </script>
 </body>
 </html>

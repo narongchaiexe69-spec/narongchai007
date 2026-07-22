@@ -60,12 +60,46 @@
             margin-bottom: 15px;
         }
 
+        /* การ์ดแสดงสภาพอากาศ */
+        .weather-card {
+            background: linear-gradient(135deg, #47B5FF, #2563eb);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(71, 181, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .weather-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .weather-info p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        .weather-temp {
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         /* รูปโปรไฟล์ */
         .profile-img {
             width: 200px;
             height: 200px;
             object-fit: cover;
-            border-radius: 50%; /* ปรับเป็นรูปวงกลมให้ดูโมเดิร์น */
+            border-radius: 50%;
             border: 5px solid #47B5FF;
             margin: 15px 0;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
@@ -133,6 +167,18 @@
 
     <!-- กล่องข้อมูลส่วนตัว -->
     <div class="container">
+        <!-- การ์ดแสดงสภาพอากาศสด -->
+        <div class="weather-card">
+            <div class="weather-info">
+                <h3 id="weather-location">📍 สภาพอากาศ เชียงใหม่</h3>
+                <p id="weather-desc">กำลังโหลดข้อมูลสภาพอากาศ...</p>
+            </div>
+            <div class="weather-temp">
+                <span id="weather-icon">🌤️</span>
+                <span id="weather-temp-val">--°C</span>
+            </div>
+        </div>
+
         <h1>My name is Narongchai Muangsai</h1>
         
         <!-- ย้ายรูปขึ้นมาด้านบนเพื่อให้เห็นเด่นชัด -->
@@ -170,7 +216,7 @@
         
         <hr style="border: 0; height: 1px; background: #e2e8f0; width: 100%; margin: 10px 0;">
 
-        <!-- เล่นเสียง (เอา margin แปลกๆ ออกเพื่อให้จัดกลางสวยงาม) -->
+        <!-- เล่นเสียง -->
         <audio controls muted>
             <source src="ball.ogg" type="audio/ogg">
             <source src="ball.mp3" type="audio/mpeg">
@@ -184,6 +230,47 @@
             Your browser does not support HTML video.
         </video>
     </div>
+
+    <!-- สคริปต์ดึงสภาพอากาศจาก Open-Meteo API -->
+    <script>
+        async function fetchWeather() {
+            // พิกัด อ.เมืองเชียงใหม่ / ดอยสะเก็ด (Lat: 18.7883, Lon: 98.9853)
+            const lat = 18.7883;
+            const lon = 98.9853;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FBangkok`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                
+                const temp = Math.round(data.current.temperature_2m);
+                const maxTemp = Math.round(data.daily.temperature_2m_max[0]);
+                const minTemp = Math.round(data.daily.temperature_2m_min[0]);
+                const code = data.current.weather_code;
+
+                const { desc, icon } = getWeatherDetail(code);
+
+                document.getElementById('weather-desc').innerText = `${desc} (${minTemp}°C - ${maxTemp}°C)`;
+                document.getElementById('weather-temp-val').innerText = `${temp}°C`;
+                document.getElementById('weather-icon').innerText = icon;
+            } catch (err) {
+                console.error('Weather error:', err);
+                document.getElementById('weather-desc').innerText = 'ไม่สามารถดึงข้อมูลสภาพอากาศได้';
+            }
+        }
+
+        function getWeatherDetail(code) {
+            if (code === 0) return { desc: 'ท้องฟ้าโปร่ง', icon: '☀️' };
+            if (code >= 1 && code <= 3) return { desc: 'มีเมฆบางส่วน', icon: '🌤️' };
+            if (code >= 45 && code <= 48) return { desc: 'มีหมอก', icon: '🌫️' };
+            if (code >= 51 && code <= 67) return { desc: 'ฝนตกเล็กน้อย', icon: '🌧️' };
+            if (code >= 80 && code <= 82) return { desc: 'ฝนซา / ปานกลาง', icon: '🌦️' };
+            if (code >= 95) return { desc: 'ฝนฟ้าคะนอง', icon: '⛈️' };
+            return { desc: 'อากาศแจ่มใส', icon: '🌤️' };
+        }
+
+        fetchWeather();
+    </script>
 
 </body>
 </html>

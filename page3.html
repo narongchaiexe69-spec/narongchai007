@@ -324,27 +324,42 @@
             const nextHoliday = upcomingHolidays.find(h => h.date >= today);
 
             if (nextHoliday) {
-                const diffTime = nextHoliday.date - today;
-                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                // คำนวณจำนวนวันแบบ UTC เพื่อให้ตรงกันทุกอุปกรณ์
+    const todayUTC = Date.UTC(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    );
 
-                const formattedDate = nextHoliday.date.toLocaleDateString('th-TH', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric'
-                });
+    const holidayUTC = Date.UTC(
+        nextHoliday.date.getFullYear(),
+        nextHoliday.date.getMonth(),
+        nextHoliday.date.getDate()
+    );
 
-                let daysText = '';
-                if (diffDays === 0) {
-                    daysText = '<span class="holiday-badge">วันนี้!</span>';
-                } else if (diffDays === 1) {
-                    daysText = '<span class="holiday-badge">พรุ่งนี้!</span>';
-                } else {
-                    daysText = `(อีก <span class="holiday-badge">${diffDays} วัน</span>)`;
-                }
+    const diffDays = Math.floor(
+        (holidayUTC - todayUTC) / (1000 * 60 * 60 * 24)
+    );
 
-                document.getElementById('holiday-info').innerHTML = 
-                    `<span class="holiday-name">${nextHoliday.name}</span> (${formattedDate}) ${daysText}`;
-            }
+    const formattedDate = nextHoliday.date.toLocaleDateString('th-TH', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+    });
+
+    let daysText = '';
+
+    if (diffDays === 0) {
+        daysText = '<span class="holiday-badge">วันนี้!</span>';
+    } else if (diffDays === 1) {
+        daysText = '<span class="holiday-badge">พรุ่งนี้!</span>';
+    } else {
+        daysText = `(อีก <span class="holiday-badge">${diffDays} วัน</span>)`;
+    }
+
+    document.getElementById('holiday-info').innerHTML =
+        `<span class="holiday-name">${nextHoliday.name}</span> (${formattedDate}) ${daysText}`;
+}
         }
 
         // เรียกใช้งานฟังก์ชันเมื่อเปิดหน้าเว็บ
